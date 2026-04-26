@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Tarefa</title>
+</head>
+<body>
+
+    <h2>Nova Tarefa</h2>
+
+    <form th:action="@{/tarefas/salvar}" method="post">
+        
+        <p>
+            <label>Título:</label><br>
+            <input type="text" name="titulo" required>
+        </p>
+        
+        <p>
+            <label>Data:</label><br>
+            <input type="date" name="data" required>
+        </p>
+        
+        <p>
+            <label>Descrição:</label><br>
+            <input type="text" name="descricao">
+        </p>
+
+        <button type="submit">Cadastrar</button>
+        <a th:href="@{/tarefas}">Cancelar</a>
+        
+    </form>
+
+</body>
+</html>

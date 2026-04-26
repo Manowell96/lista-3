@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Tarefa</title>
+</head>
+<body>
+
+    <h2>Editar Tarefa</h2>
+
+    <form th:action="@{/tarefas/atualizar}" method="post">
+        
+        <input type="hidden" name="id" th:value="${tarefa.id}">
+        
+        <p>
+            <label>Título:</label><br>
+            <input type="text" name="titulo" th:value="${tarefa.titulo}" required>
+        </p>
+        
+        <p>
+            <label>Data:</label><br>
+            <input type="date" name="data" th:value="${tarefa.data}" required>
+        </p>
+        
+        <p>
+            <label>Descrição:</label><br>
+            <input type="text" name="descricao" th:value="${tarefa.descricao}">
+        </p>
+
+        <p>
+            <label>Status:</label><br>
+            <select name="status">
+                <option value="EM_ANDAMENTO" th:selected="${tarefa.status.name() == 'EM_ANDAMENTO'}">Em Andamento</option>
+                <option value="CONCLUIDO" th:selected="${tarefa.status.name() == 'CONCLUIDO'}">Concluído</option>
+                <option value="CANCELADO" th:selected="${tarefa.status.name() == 'CANCELADO'}">Cancelado</option>
+            </select>
+        </p>
+
+        <button type="submit">Atualizar</button>
+        <a th:href="@{/tarefas}">Cancelar</a>
+        
+    </form>
+
+</body>
+</html>

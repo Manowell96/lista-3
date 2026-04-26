@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhes da Tarefa</title>
+</head>
+<body>
+
+    <h2>Detalhes da Tarefa</h2>
+
+    <p><strong>ID:</strong> <span th:text="${tarefa.id}"></span></p>
+    <p><strong>Título:</strong> <span th:text="${tarefa.titulo}"></span></p>
+    <p><strong>Data:</strong> <span th:text="${tarefa.data}"></span></p>
+    <p><strong>Status:</strong> <span th:text="${tarefa.status}"></span></p>
+    
+    <p><strong>Descrição:</strong></p>
+    <blockquote th:text="${tarefa.descricao}"></blockquote>
+
+    <br>
+    <a th:href="@{/tarefas}">Voltar para a Lista</a>
+    
+</body>
+</html>

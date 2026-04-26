@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas</title>
+</head>
+<body>
+
+    <h2>Gerenciador de Tarefas</h2>
+
+    <p>
+        <a th:href="@{/tarefas/cadastrar}">+ Cadastrar Nova Tarefa</a> | 
+        <a th:href="@{/tarefas}">Ver Todas as Tarefas</a> | 
+        <a th:href="@{/tarefas/em-andamento}">Ver Apenas "Em Andamento"</a>
+    </p>
+    
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Título</th>
+                <th>Data</th>
+                <th>Opções</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="t : ${tarefas}">
+                <td th:text="${t.id}">1</td>
+                <td>
+        <a th:href="@{/tarefas/detalhes/{id}(id=${t.id})}" th:text="${t.titulo}">Título</a>
+                </td>
+                <td th:text="${t.data}">2026-04-26</td>
+                <td th:text="${t.status}">Status</td>
+                <td>
+                    <a th:href="@{/tarefas/editar/{id}(id=${t.id})}">editar</a> | 
+                    <a th:href="@{/tarefas/remover/{id}(id=${t.id})}">excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
